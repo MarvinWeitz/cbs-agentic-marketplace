@@ -6,6 +6,8 @@ the date.
 
 ## Unreleased
 
+- The listed plugins are checked every week, not only when the catalog changes, so a broken
+  plugin in a tool's repository shows up within a week.
 - First version of the catalog. Its plugins install in Codex, GitHub
   Copilot CLI and Claude Code, and their skills install in other agents with `npx skills add`.
 - New cds-guard plugin. Its skill sets up `@cbs-consulting/cds-guard` and keeps the agent from
