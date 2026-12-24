@@ -7,13 +7,16 @@ name: Dependabot auto-merge
 #   General -> Pull Requests: "Allow auto-merge"
 #   Actions -> General -> Workflow permissions: "Allow GitHub Actions to create and approve
 #   pull requests" (only if the branch rule requires an approval)
+#
+# Only a push by Dependabot itself is approved. When someone else pushes to a Dependabot
+# branch, auto-merge is turned off again, so their commits wait for a real review.
 on: pull_request
 permissions:
   contents: write
   pull-requests: write
 jobs:
   auto-merge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - id: metadata
@@ -33,3 +36,13 @@ jobs:
         run: |
           gh pr edit --add-label "no changelog" "$PR"
           gh pr merge --auto --squash "$PR"
+
+  pushed-by-someone-else:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Turn off auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --disable-auto "$PR" || echo "Auto-merge was not on."

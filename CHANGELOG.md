@@ -6,6 +6,12 @@ the date.
 
 ## Unreleased
 
+- Pull requests no longer wait for a macOS machine. CI tests macOS after the merge, on main, and a
+  release needs that macOS pass.
+- The stack-sentinel plugin installs the skill of its latest release (v0.6.0) instead of the
+  tool's main branch, so the skill names only settings the version on npm has.
+- The listed plugins are checked every week, not only when the catalog changes, so a broken
+  plugin in a tool's repository shows up within a week.
 - First version of the catalog. Its plugins install in Codex, GitHub
   Copilot CLI and Claude Code, and their skills install in other agents with `npx skills add`.
 - New cds-guard plugin. Its skill sets up `@cbs-consulting/cds-guard` and keeps the agent from

@@ -16,7 +16,8 @@
 
 Many cbs open source tools ship an agent skill: instructions that teach a coding agent how to set
 up and use the tool. This repository is the catalog of those skills. It holds no skills itself.
-Each skill lives in its tool's repository, next to the code it describes, and is released with it.
+Each skill lives in its tool's repository, next to the code it describes, and the catalog points
+there (see [How it works](#how-it-works)).
 
 The catalog uses open formats, so it works with any agent that reads them:
 
@@ -93,8 +94,11 @@ cbs-consulting/agentic-marketplace                 cbs-consulting/<tool>
 - **`.agents/plugins/marketplace.json`** is the catalog and the file to edit. Codex reads it.
 - **`.claude-plugin/marketplace.json`** is generated from it with `npm run sync`. Claude Code and
   GitHub Copilot CLI read it.
-- Every entry points at the root of a tool's repository, at its default branch. The agent fetches
-  the plugin from there, so a skill change in a tool reaches users without a change here.
+- Every entry points at the root of a tool's repository. The agent fetches the plugin from there.
+  Most entries follow the default branch, so a skill change in a tool reaches users without a
+  change here. An entry with `source.ref` pins a release tag instead, so the skill matches the
+  version users install: `stack-sentinel` does this, and its release steps include raising the tag
+  here.
 
 ## 🔧 Development
 
