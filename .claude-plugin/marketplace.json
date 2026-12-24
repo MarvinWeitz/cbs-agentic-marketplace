@@ -49,7 +49,8 @@
       "description": "Sets up @cbs-consulting/stack-sentinel in SAP UI5, CAP and Node.js projects: the weekly scan pipeline on GitHub Actions or Azure DevOps, Teams reports, fix pull requests and ignore rules.",
       "source": {
         "source": "url",
-        "url": "https://github.com/cbs-consulting/stack-sentinel.git"
+        "url": "https://github.com/cbs-consulting/stack-sentinel.git",
+        "ref": "v0.5.0"
       },
       "category": "development"
     },

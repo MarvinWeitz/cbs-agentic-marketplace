@@ -6,6 +6,8 @@ the date.
 
 ## Unreleased
 
+- The stack-sentinel plugin installs the skill of its latest release (v0.5.0) instead of the
+  tool's main branch, so the skill names only settings the version on npm has.
 - The listed plugins are checked every week, not only when the catalog changes, so a broken
   plugin in a tool's repository shows up within a week.
 - First version of the catalog. Its plugins install in Codex, GitHub
