@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
   merge_group:
+  # The listed repositories change without a pull request here, so their plugins are checked
+  # every week too.
+  schedule:
+    - cron: "37 5 * * 1" # Mondays 05:37 UTC
   workflow_dispatch:
 
 permissions:

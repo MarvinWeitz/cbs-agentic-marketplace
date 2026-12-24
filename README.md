@@ -16,7 +16,8 @@
 
 Many cbs open source tools ship an agent skill: instructions that teach a coding agent how to set
 up and use the tool. This repository is the catalog of those skills. It holds no skills itself.
-Each skill lives in its tool's repository, next to the code it describes, and is released with it.
+Each skill lives in its tool's repository, next to the code it describes, and the catalog points
+there (see [How it works](#how-it-works)).
 
 The catalog uses open formats, so it works with any agent that reads them:
 

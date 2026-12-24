@@ -27,17 +27,17 @@ The catalog lists cbs open source tools only. Before you add one, its repository
    ```json
    {
      "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-     "name": "eslint-plugin-cds",
-     "version": "0.1.0",
-     "description": "Sets up @cbs-consulting/eslint-plugin-cds in SAP CAP projects and lints .cds files as you edit them.",
+     "name": "cds-guard",
+     "version": "0.1.1",
+     "description": "Sets up @cbs-consulting/cds-guard in CAP and UI5 projects and keeps coding agents from changing protected CDS entities, annotations, code blocks and files by accident.",
      "author": {
        "name": "cbs Corporate Business Solutions Unternehmensberatung GmbH",
        "email": "cp_opensource@cbs-consulting.de"
      },
-     "homepage": "https://github.com/cbs-consulting/eslint-plugin-cds#readme",
-     "repository": "https://github.com/cbs-consulting/eslint-plugin-cds",
+     "homepage": "https://github.com/cbs-consulting/cds-guard#readme",
+     "repository": "https://github.com/cbs-consulting/cds-guard",
      "license": "Apache-2.0",
-     "keywords": ["sap", "cap", "cds", "eslint"]
+     "keywords": ["sap", "cap", "cds", "ui5", "fiori", "codeowners", "guard"]
    }
    ```
 
@@ -55,11 +55,11 @@ keep the skill about when and how to use the tool.
 
    ```json
    {
-     "name": "eslint-plugin-cds",
-     "description": "Sets up @cbs-consulting/eslint-plugin-cds in SAP CAP projects and lints .cds files as you edit them.",
+     "name": "cds-guard",
+     "description": "Sets up @cbs-consulting/cds-guard in CAP and UI5 projects and keeps coding agents from changing protected CDS entities, annotations, code blocks and files by accident.",
      "source": {
        "source": "url",
-       "url": "https://github.com/cbs-consulting/eslint-plugin-cds.git"
+       "url": "https://github.com/cbs-consulting/cds-guard.git"
      },
      "policy": {
        "installation": "AVAILABLE",
@@ -80,7 +80,7 @@ keep the skill about when and how to use the tool.
 
    ```bash
    npm test
-   npm run check:sources -- eslint-plugin-cds
+   npm run check:sources -- cds-guard
    ```
 
 6. Add a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md) that describes the change for
